@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURAKSHA AI - Road Safety Map</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #123b63;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        .map-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .details {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef5ff;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #123b63;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #20598c;
+        }
+
+        .coordinates {
+            font-weight: bold;
+            color: #123b63;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛣️ SURAKSHA AI</h1>
+    <p>Interactive Road Safety Map</p>
+</header>
+
+<div class="container">
+
+    <div class="map-card">
+
+        <h2>Explore Road Safety Locations</h2>
+
+        <p>
+            Click anywhere on the map to select a road-hazard location.
+        </p>
+
+        <div id="map"></div>
+
+        <div class="details">
+
+            <h3>Selected Location</h3>
+
+            <p>
+                Latitude:
+                <span class="coordinates" id="latitude">
+                    Not selected
+                </span>
+            </p>
+
+            <p>
+                Longitude:
+                <span class="coordinates" id="longitude">
+                    Not selected
+                </span>
+            </p>
+
+            <input type="hidden" id="selected_latitude">
+            <input type="hidden" id="selected_longitude">
+
+            <button onclick="clearLocation()">
+                Clear Location
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // Initialize map
+    const map = L.map('map').setView([12.9716, 77.5946], 12);
+
+    // Load OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+
+    // Select a location by clicking the map
+    map.on('click', function(event) {
+
+        const lat = event.latlng.lat.toFixed(6);
+        const lng = event.latlng.lng.toFixed(6);
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+
+        marker.bindPopup("Selected Road Safety Location").openPopup();
+
+        document.getElementById("latitude").textContent = lat;
+        document.getElementById("longitude").textContent = lng;
+
+        document.getElementById("selected_latitude").value = lat;
+        document.getElementById("selected_longitude").value = lng;
+
+    });
+
+    // Clear selected location
+    function clearLocation() {
+
+        if (marker) {
+            map.removeLayer(marker);
+            marker = null;
+        }
+
+        document.getElementById("latitude").textContent = "Not selected";
+        document.getElementById("longitude").textContent = "Not selected";
+
+        document.getElementById("selected_latitude").value = "";
+        document.getElementById("selected_longitude").value = "";
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SURAKSHA AI - Student Support Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .chat-container {
+            max-width: 850px;
+            margin: 25px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #475569;
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        #chat-box {
+            height: 380px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            background: #f8fafc;
+        }
+
+        .message {
+            padding: 11px 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .bot {
+            background: #dbeafe;
+            color: #1e3a8a;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #dcfce7;
+            color: #166534;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        #user-input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .send-button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .send-button:hover {
+            background: #1d4ed8;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .quick-questions button {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .quick-questions button:hover {
+            background: #cbd5e1;
+        }
+
+        .road-button {
+            border-left: 4px solid #2563eb;
+        }
+
+        .wellbeing-button {
+            border-left: 4px solid #16a34a;
+        }
+
+        .notice {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 18px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .chat-container {
+                padding: 14px;
+                margin: 5px auto;
+            }
+
+            #chat-box {
+                height: 350px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            .send-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <h2>SURAKSHA AI - Student Support Chatbot</h2>
+
+    <p class="subtitle">
+        Your assistant for Road Safety and Student Wellbeing
+    </p>
+
+    <div id="chat-box">
+
+        <div class="message bot">
+            Hello! Welcome to SURAKSHA AI.
+
+            I can help you with:
+            <br><br>
+            1. Road Safety and Hazard Reporting
+            <br>
+            2. Mental Health Awareness
+            <br>
+            3. Stress and Anxiety Management
+            <br>
+            4. Exam Pressure
+            <br>
+            5. Sleep and Physical Wellbeing
+            <br>
+            6. Healthy Lifestyle and Study Balance
+            <br><br>
+            Type your question or select one of the quick questions below!
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Ask your road safety or wellbeing question..."
+            autocomplete="off"
+        >
+
+        <button class="send-button" onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+    <p class="section-title">Road Safety Questions</p>
+
+    <div class="quick-questions">
+
+        <button class="road-button"
+            onclick="askQuestion('How can I report a pothole?')">
+            Report a pothole
+        </button>
+
+        <button class="road-button"
+            onclick="askQuestion('What should I do during an accident?')">
+            Accident Safety
+        </button>
+
+        <button class="road-button"
+            onclick="askQuestion('What are severity levels?')">
+            Severity Levels
+        </button>
+
+        <button class="road-button"
+            onclick="askQuestion('How can I check my reports?')">
+            My Reports
+        </button>
+
+    </div>
+
+    <p class="section-title">Student Wellbeing Questions</p>
+
+    <div class="quick-questions">
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('How can I manage stress?')">
+            Stress Management
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('I feel anxious. What should I do?')">
+            Anxiety Support
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('How can I improve my sleep?')">
+            Sleep Habits
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('How can I maintain physical health?')">
+            Physical Health
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('How can I handle exam pressure?')">
+            Exam Pressure
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('How can I maintain work life balance?')">
+            Study-Life Balance
+        </button>
+
+        <button class="wellbeing-button"
+            onclick="askQuestion('I feel sad and lonely. What should I do?')">
+            Emotional Support
+        </button>
+
+    </div>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        This chatbot provides general educational guidance, not medical
+        diagnosis or treatment. For professional support, contact a
+        qualified healthcare professional. If you are in immediate
+        danger in India, call 112.
+    </div>
+
+    <a href="/dashboard" class="back-link">
+        Back to Student Dashboard
+    </a>
+
+</div>
+
+<script>
+
+    function addMessage(message, sender) {
+
+        const chatBox = document.getElementById("chat-box");
+
+        const messageDiv = document.createElement("div");
+
+        messageDiv.className = "message " + sender;
+
+        messageDiv.textContent = message;
+
+        chatBox.appendChild(messageDiv);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+
+    function getBotResponse(question) {
+
+        const text = question.toLowerCase();
+
+        // URGENT SELF-HARM SUPPORT
+        if (
+            text.includes("suicide") ||
+            text.includes("kill myself") ||
+            text.includes("hurt myself") ||
+            text.includes("harm myself") ||
+            text.includes("end my life") ||
+            text.includes("want to die") ||
+            text.includes("not safe")
+        ) {
+            return "I'm really sorry you are going through this. Your safety matters. Please contact someone you trust immediately, such as a family member, friend or counsellor. If you may hurt yourself, do not stay alone. In India, call 112 if you are in immediate danger or go to the nearest emergency department. You deserve care and support.";
+        }
+
+
+        // MENTAL HEALTH
+        if (
+            text.includes("mental health") ||
+            text.includes("mental wellbeing") ||
+            text.includes("feel sad") ||
+            text.includes("feeling sad") ||
+            text.includes("lonely") ||
+            text.includes("depressed") ||
+            text.includes("unhappy") ||
+            text.includes("crying")
+        ) {
+            return "I'm sorry you are feeling this way. Your feelings matter. Try talking to someone you trust, such as a friend, family member, teacher or counsellor. Give yourself time to rest and do activities you enjoy. If these feelings continue or affect your daily life, consider speaking with a qualified mental health professional.";
+        }
+
+
+        // ANXIETY
+        if (
+            text.includes("anxiety") ||
+            text.includes("anxious") ||
+            text.includes("panic") ||
+            text.includes("nervous") ||
+            text.includes("overthinking") ||
+            text.includes("fear")
+        ) {
+            return "Feeling anxious can be difficult. Try sitting somewhere comfortable, breathing slowly and focusing on one task at a time. You can also talk to someone you trust. If anxiety is frequent or overwhelming, consider getting professional support.";
+        }
+
+
+        // STRESS MANAGEMENT
+        if (
+            text.includes("stress") ||
+            text.includes("stressed") ||
+            text.includes("pressure") ||
+            text.includes("overwhelmed")
+        ) {
+            return "Here are some ways to manage stress: 1. Take short breaks. 2. Practise deep breathing. 3. Organise your tasks. 4. Get enough sleep. 5. Spend time on hobbies. 6. Talk to someone you trust. Remember, you do not have to solve everything at once.";
+        }
+
+
+        // EXAM PRESSURE
+        if (
+            text.includes("exam") ||
+            text.includes("examination") ||
+            text.includes("study pressure") ||
+            text.includes("academic pressure")
+        ) {
+            return "Exam pressure is common among students. Create a realistic study timetable, divide subjects into smaller topics, revise regularly and take breaks. Avoid comparing yourself with others. If the pressure feels overwhelming, talk to a teacher or counsellor.";
+        }
+
+
+        // SLEEP
+        if (
+            text.includes("sleep") ||
+            text.includes("insomnia") ||
+            text.includes("sleeping") ||
+            text.includes("can't sleep")
+        ) {
+            return "For healthier sleep, maintain a regular bedtime, reduce screen use before sleeping, avoid caffeine late in the day and keep your bedroom comfortable. If sleep problems continue, consult a healthcare professional.";
+        }
+
+
+        // PHYSICAL WELLBEING
+        if (
+            text.includes("physical health") ||
+            text.includes("exercise") ||
+            text.includes("fitness") ||
+            text.includes("healthy body") ||
+            text.includes("physical wellbeing")
+        ) {
+            return "Take care of your physical wellbeing by exercising regularly according to your ability, eating balanced meals, drinking enough water and getting adequate sleep. Regular movement and healthy habits can support your overall wellbeing.";
+        }
+
+
+        // HEALTHY FOOD
+        if (
+            text.includes("food") ||
+            text.includes("diet") ||
+            text.includes("eating") ||
+            text.includes("nutrition") ||
+            text.includes("healthy eating")
+        ) {
+            return "A balanced diet supports student health. Include fruits, vegetables, whole grains and protein-rich foods. Drink enough water and try to maintain regular meal timings. For individual dietary needs, consult a qualified nutrition professional.";
+        }
+
+
+        // STUDY-LIFE BALANCE
+        if (
+            text.includes("time management") ||
+            text.includes("balance") ||
+            text.includes("manage time") ||
+            text.includes("daily routine")
+        ) {
+            return "Create a daily routine that includes study time, breaks, sleep, physical activity and hobbies. Set realistic goals, prioritise important tasks and leave time to relax. A healthy balance helps you take care of yourself while studying.";
+        }
+
+
+        // COUNSELLING AND PROFESSIONAL SUPPORT
+        if (
+            text.includes("counsellor") ||
+            text.includes("counselor") ||
+            text.includes("professional help") ||
+            text.includes("whom can i talk") ||
+            text.includes("need help") ||
+            text.includes("who can help")
+        ) {
+            return "You can speak with a trusted teacher, family member, college counsellor or qualified mental health professional. Asking for help is a positive step. You do not have to handle difficult situations alone.";
+        }
+
+
+        // GENERAL WELLBEING
+        if (
+            text.includes("wellbeing") ||
+            text.includes("well-being") ||
+            text.includes("wellness") ||
+            text.includes("self care") ||
+            text.includes("self-care")
+        ) {
+            return "Student wellbeing includes mental, emotional and physical health. Take care of your sleep, nutrition, exercise and relationships. Manage stress through breaks and relaxation, and seek support whenever you need it.";
+        }
+
+
+        // ROAD HAZARD REPORTING
+        if (
+            text.includes("pothole") ||
+            text.includes("report a road") ||
+            text.includes("report hazard") ||
+            text.includes("road damage") ||
+            text.includes("report")
+        ) {
+            return "To report a road hazard, open the Road Report section from your student dashboard. Enter the hazard type, location and description, then submit your report.";
+        }
+
+
+        // ROAD ACCIDENTS
+        if (
+            text.includes("accident") ||
+            text.includes("road emergency") ||
+            text.includes("traffic accident")
+        ) {
+            return "Move to a safe place if possible. Call emergency services at 112 in India. Avoid putting yourself or others in further danger. Provide the location and necessary information to emergency responders.";
+        }
+
+
+        // NIGHT TRAVEL
+        if (
+            text.includes("night") ||
+            text.includes("dark") ||
+            text.includes("night travel")
+        ) {
+            return "While travelling at night, use well-lit roads, wear visible clothing, follow traffic rules and avoid distracted driving. Stay alert and use safe transport options.";
+        }
+
+
+        // HAZARD SEVERITY
+        if (
+            text.includes("severity") ||
+            text.includes("high severity") ||
+            text.includes("medium severity") ||
+            text.includes("low severity")
+        ) {
+            return "SURAKSHA AI uses three severity levels: HIGH means a serious hazard that may cause immediate danger. MEDIUM means a hazard that needs attention. LOW means a minor hazard that should still be reported.";
+        }
+
+
+        // REPORT HISTORY
+        if (
+            text.includes("my reports") ||
+            text.includes("history") ||
+            text.includes("status")
+        ) {
+            return "Open the My Reports section from your student dashboard to view your submitted reports and their current status.";
+        }
+
+
+        // GREETING
+        if (
+            text === "hi" ||
+            text === "hello" ||
+            text === "hey" ||
+            text.includes("good morning") ||
+            text.includes("good evening")
+        ) {
+            return "Hello! Welcome to SURAKSHA AI. I can help you with road safety, mental health awareness, stress management, sleep habits, exam pressure and student wellbeing. What would you like to know?";
+        }
+
+
+        // THANK YOU
+        if (text.includes("thank")) {
+            return "You're welcome! Take care of yourself and stay safe. Remember, your wellbeing matters!";
+        }
+
+
+        // DEFAULT RESPONSE
+        return "I'm here to help! You can ask me about mental health, anxiety, stress, exams, sleep, physical wellbeing, healthy food, study-life balance, road hazards, accidents or report history. Please describe your question in a little more detail.";
+    }
+
+
+    
+async function sendMessage() {
+
+    const input = document.getElementById("user-input");
+    const question = input.value.trim();
+
+    if (question === "") {
+        return;
+    }
+
+    input.value = "";
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: question
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+            addMessage(question, "user");
+            addMessage(
+                data.error || "Sorry, something went wrong.",
+                "bot"
+            );
+            return;
+        }
+
+        addMessage(question, "user");
+        addMessage(data.answer, "bot");
+
+    } catch (error) {
+        addMessage(question, "user");
+        addMessage(
+            "Unable to connect to the AI chatbot. Please try again.",
+            "bot"
+        );
+    }
+}
+
+
+
+    function askQuestion(question) {
+
+        document.getElementById("user-input").value = question;
+
+        sendMessage();
+    }
+
+
+    document.getElementById("user-input").addEventListener(
+        "keydown",
+        function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+    );
+
+</script>
+
+</body>
+</html>

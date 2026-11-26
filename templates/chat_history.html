@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat History - SURAKSHA AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #173b67;
+            text-align: center;
+        }
+
+        .message {
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 10px;
+            max-width: 80%;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            background: #dcecff;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #e5f5e9;
+            margin-right: auto;
+        }
+
+        .sender {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 11px 18px;
+            margin: 5px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #104c80;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📜 My Chat History</h2>
+    <p style="text-align:center;">
+        Your previous conversations with the SURAKSHA AI chatbot.
+    </p>
+
+    <div id="history"></div>
+
+    <div class="buttons">
+        <a href="/dashboard" class="button">Back to Dashboard</a>
+        <a href="/student-chatbot" class="button">Continue Chatting</a>
+    </div>
+
+</div>
+
+<script>
+    const historyBox = document.getElementById("history");
+
+    fetch("/api/chat-history")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to fetch history");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const chatHistory = data.messages || [];
+
+            if (chatHistory.length === 0) {
+                historyBox.innerHTML =
+                    '<p class="empty">No chat history found. Start a conversation with the chatbot!</p>';
+                return;
+            }
+
+            chatHistory.forEach(function(item) {
+                const messageDiv = document.createElement("div");
+
+                messageDiv.className = "message " +
+                    (item.sender === "user" ? "user" : "bot");
+
+                const sender = document.createElement("div");
+                sender.className = "sender";
+                sender.textContent =
+                    item.sender === "user" ? "You" : "SURAKSHA AI";
+
+                const message = document.createElement("div");
+                message.textContent = item.message;
+
+                messageDiv.appendChild(sender);
+                messageDiv.appendChild(message);
+                historyBox.appendChild(messageDiv);
+            });
+        })
+        .catch(error => {
+            historyBox.textContent = "Unable to load chat history.";
+            console.error(error);
+        });
+</script>
+
+</body>
+</html>
